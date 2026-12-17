@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ardutoolbox</title>
+<meta name="description" content="Ardutoolbox: a browser-based setup and configuration tool for ArduPilot, with first-class support for ArduPlane Stratos. Live app and README.">
+<link rel="icon" type="image/png" href="ardutoolbox-icon.png">
+<link rel="apple-touch-icon" href="ardutoolbox-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=Barlow:wght@400;500&display=swap">
+<style>
+/* Layout: one reading column; the live-app link first, then the project README as it is on GitHub. */
+:root{--bg:#f2f4f6;--panel:#fff;--ink:#18212b;--muted:#5b6876;--line:#d6dce3;--accent:#c77a12;--code:#eef1f4;
+  --f-display:"Barlow Semi Condensed","Arial Narrow",Arial,sans-serif;--f-body:"Barlow","Segoe UI",Roboto,Arial,sans-serif}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#11161c;--panel:#18202a;--ink:#e4e9ee;--muted:#93a1b0;--line:#2b3644;--accent:#e7a33e;--code:#1d2733;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#11161c;--panel:#18202a;--ink:#e4e9ee;--muted:#93a1b0;--line:#2b3644;--accent:#e7a33e;--code:#1d2733;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--f-body)}
+.wrap{max-width:50rem;margin:0 auto;padding-inline:16px;padding-block:40px 64px;display:grid;grid-template-columns:minmax(0,1fr);gap:24px}
+.back{font-size:14px}
+.back a,.readme a,.live span a{color:var(--accent);text-underline-offset:2px}
+h1{font:700 clamp(30px,5vw,40px)/1.1 var(--f-display);margin:0;display:flex;align-items:center;gap:12px}
+h1 img{width:1.15em;height:1.15em;flex:none;border-radius:8px}
+.lede{color:var(--muted);margin:8px 0 0}
+.live{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;padding:18px 20px;background:var(--panel);border:1px solid var(--accent);border-radius:10px}
+.live a.open{display:inline-block;padding:10px 20px;background:var(--accent);color:#fff;border-radius:8px;font:600 18px var(--f-display);text-decoration:none}
+.live a.open:hover,.live a.open:focus-visible{filter:brightness(1.08);outline:2px solid var(--ink);outline-offset:2px}
+.live span{color:var(--muted);font-size:15px}
+.live code{color:var(--ink)}
+.readme{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 24px 24px}
+.readme h2{font:700 26px/1.2 var(--f-display);margin:1.6em 0 .4em;padding-top:.4em;border-top:1px solid var(--line)}
+.readme h2:first-child{border-top:0;margin-top:.8em}
+.readme p{margin:.7em 0}
+.readme img{max-width:100%;height:auto;border:1px solid var(--line);border-radius:8px;display:block;margin:.4em 0 1em}
+.readme code{background:var(--code);padding:.1em .35em;border-radius:4px;font-size:.92em}
+.readme pre{background:var(--code);padding:12px 14px;border-radius:8px;overflow-x:auto}
+.readme pre code{padding:0;background:none}
+.readme table{border-collapse:collapse;display:block;overflow-x:auto;max-width:100%;margin:1em 0}
+.readme th,.readme td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
+.readme th{background:var(--code)}
+.readme li{margin:.25em 0}
+footer{color:var(--muted);font-size:13px;display:grid;gap:6px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <p class="back"><a href="index.html">&larr; ArduPilot Tools</a></p>
+  <header>
+    <h1><img src="ardutoolbox-icon.png" alt="">Ardutoolbox</h1>
+    <p class="lede">Set up and configure an ArduPilot flight controller from your browser: no install, no ground station. First-class support for ArduPlane Stratos.</p>
+  </header>
+  <div class="live">
+    <a class="open" href="https://ardutoolbox.pages.dev" target="_blank" rel="noopener">Open Ardutoolbox</a>
+    <span>Live web app: <a href="https://ardutoolbox.pages.dev" target="_blank" rel="noopener">ardutoolbox.pages.dev</a>. Use Chrome or Edge to connect over USB (Web Serial).</span>
+  </div>
+  <article class="readme">
+<p><strong>Ardutoolbox</strong> is a browser-based setup and configuration tool for ArduPilot, with first-class support for <strong>ArduPlane Stratos</strong>, the custom ArduPlane fork. Connect a flight controller over USB (Web Serial) or WebSocket. You can then flash firmware, set up ports, inputs and outputs, peripherals such as the airspeed sensor, calibrate, lay out the OSD, and edit parameters, all without installing a ground station.</p>
+<h2>Forked from ArduConfigurator</h2>
+<p>Ardutoolbox is a fork of <strong><a href="https://github.com/j-w9/arduconfigurator">ArduConfigurator</a></strong> by <strong>j-w9</strong>, which builds on the original <a href="https://github.com/jb-01/ArduConfigurator">ArduConfigurator by jb-01</a>. Nearly all of the engine is their work: the MAVLink codec and session layer, transports, firmware flashing, parameter metadata, the runtime state machine, the test harnesses, and most of the UI. It stays under their copyright and the GPL-3.0 licence. Ardutoolbox tracks it through the <code>upstream</code> remote and takes its fixes as they land.</p>
+<p>If you fly stock ArduPilot multirotors, the upstream project at <a href="https://arduconfigurator.com">https://arduconfigurator.com</a> is the place to start.</p>
+<h2>What is different in Ardutoolbox</h2>
+<p>Ardutoolbox is ArduConfigurator made simpler for everyday pilots. The screens are clearer, with larger type, and work on a phone or tablet as well as a desktop. Advanced tools such as the Wizard and CAN Bus sit in Expert mode so the common jobs come first, and the OSD editor lets you place elements by dragging them. It also adds full support for ArduPlane Stratos: the firmware is detected automatically, its parameters are described, its flight modes (Course Hold, Auto Trim) appear in the mode list, and its extra OSD elements (radar, ADS-B and more) and settings are ready to use.</p>
+<h2>Preview</h2>
+<p>Screens from a simulated ArduPlane Stratos.</p>
+<p>Before connecting: pick a transport and connect.</p>
+<p><img loading="lazy" alt="Landing" src="ardutoolbox/landing.png" /></p>
+<p>Status &amp; Info, with the params bar under the sensor strip.</p>
+<p><img loading="lazy" alt="Status &amp; Info" src="ardutoolbox/setup.png" /></p>
+<p>Inputs: Stratos flight modes such as Course Hold, and the RC channels.</p>
+<p><img loading="lazy" alt="Inputs" src="ardutoolbox/receiver.png" /></p>
+<p>Peripherals: airspeed sensor setup.</p>
+<p><img loading="lazy" alt="Airspeed" src="ardutoolbox/peripherals.png" /></p>
+<p>OSD: tick elements per screen, drag them on the preview.</p>
+<p><img loading="lazy" alt="OSD" src="ardutoolbox/osd.png" /></p>
+<p>Setup: frame, board orientation and ESC protocol.</p>
+<p><img loading="lazy" alt="Setup" src="ardutoolbox/config.png" /></p>
+<h2>Project layout</h2>
+<p>This is a TypeScript npm-workspaces monorepo.</p>
+<table>
+<thead>
+<tr>
+<th>Workspace</th>
+<th>Responsibility</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>apps/web</code></td>
+<td>React/Vite browser UI (the primary surface)</td>
+</tr>
+<tr>
+<td><code>apps/desktop</code></td>
+<td>Electron shell, native serial, WebSocket bridge, CLI tools</td>
+</tr>
+<tr>
+<td><code>packages/transport</code></td>
+<td>Transport adapters: mock, Web Serial, WebSocket, replay</td>
+</tr>
+<tr>
+<td><code>packages/protocol-mavlink</code></td>
+<td>MAVLink v2 codec, session layer, DroneCAN codec</td>
+</tr>
+<tr>
+<td><code>packages/firmware-flash</code></td>
+<td><code>.apj</code> parsing, ArduPilot bootloader client, firmware manifest</td>
+</tr>
+<tr>
+<td><code>packages/param-metadata</code></td>
+<td>Parameter metadata catalogs, grouped views, presets</td>
+</tr>
+<tr>
+<td><code>packages/ardupilot-core</code></td>
+<td>Runtime state machine: sync, writes, guided actions, snapshots</td>
+</tr>
+<tr>
+<td><code>packages/ui-kit</code></td>
+<td>Shared presentational React primitives</td>
+</tr>
+<tr>
+<td><code>packages/mock-sitl</code>, <code>packages/sitl-harness</code></td>
+<td>Deterministic mock harness and true-SITL utilities</td>
+</tr>
+</tbody>
+</table>
+<h2>Quick start</h2>
+<pre><code class="language-bash">npm install        # install dependencies
+npm run dev:web    # web app dev server
+npm run typecheck  # typecheck every workspace
+npm run test       # build workspaces + unit suite
+npm run test:e2e   # Playwright end-to-end suite
+</code></pre>
+<p>Desktop shell against the built app: <code>npm run desktop:app</code>. True-SITL validation against a local ArduPilot checkout: <code>ARDUPILOT_REPO_PATH=/path/to/ardupilot npm run test:sitl</code>.</p>
+<h2>Validation</h2>
+<p>Changes are validated on the lowest rung that proves them: mock runtime → recorded-session replay → Playwright end-to-end → true ArduPilot SITL → live flight controller. CI runs typecheck, the unit suite, and the end-to-end suite on every pull request.</p>
+<h2>Safety</h2>
+<ul>
+<li>Treat a connected flight controller as a real aircraft.</li>
+<li>Validate read-only first; snapshot before risky writes.</li>
+<li>Never run a motor test with propellers installed.</li>
+</ul>
+<h2>Documentation</h2>
+<ul>
+<li>CONTRIBUTING.md — workflow and validation expectations</li>
+<li>RELEASING.md — tagging and packaging</li>
+<li>SECURITY.md · SUPPORT.md · CODE_OF_CONDUCT.md</li>
+</ul>
+<h2>Credits</h2>
+<ul>
+<li><strong><a href="https://github.com/j-w9/arduconfigurator">ArduConfigurator</a></strong> by j-w9: the project this fork is based on.</li>
+<li><strong><a href="https://github.com/jb-01/ArduConfigurator">ArduConfigurator</a></strong> by jb-01: the original it builds on.</li>
+<li>UI assets adapted from <a href="https://github.com/betaflight/betaflight-configurator">Betaflight Configurator</a> and <a href="https://github.com/mavlink/qgroundcontrol">QGroundControl</a>. See the bundled <code>ATTRIBUTION.txt</code> files for full provenance.</li>
+<li><strong><a href="https://ardupilot.org">ArduPilot</a></strong>: the firmware, parameter documentation and MAVLink definitions.</li>
+</ul>
+<h2>License</h2>
+<p>GNU GPL v3.0 only. The rotating craft preview models in <code>apps/web/public/models</code> are from the Betaflight Configurator project under GPL-compatible terms — see the bundled <code>ATTRIBUTION.txt</code> files for full provenance.</p>
+  </article>
+  <footer>This page is a copy of the Ardutoolbox README. Not affiliated with the ArduPilot project.</footer>
+</div>
+</body>
+</html>
