@@ -54,6 +54,7 @@ footer{color:var(--muted);font-size:13px;display:grid;gap:6px}
   <div class="live">
     <a class="open" href="https://ardutoolbox.pages.dev" target="_blank" rel="noopener">Open Ardutoolbox</a>
     <span>Live web app: <a href="https://ardutoolbox.pages.dev" target="_blank" rel="noopener">ardutoolbox.pages.dev</a>. Use Chrome or Edge to connect over USB (Web Serial).</span>
+    <span>Desktop app for Windows (version 0.1.1): an installer, or a portable zip you unzip and run with no installer. Same interface as the live app, plus native serial access and firmware flashing. Unsigned, so SmartScreen may warn on first run.</span>
   </div>
   <article class="readme">
 <p><strong>Ardutoolbox</strong> is a browser-based setup and configuration tool for ArduPilot, with first-class support for <strong>ArduPlane Stratos</strong>, the custom ArduPlane fork. Connect a flight controller over USB (Web Serial) or WebSocket. You can then flash firmware, set up ports, inputs and outputs, peripherals such as the airspeed sensor, calibrate, lay out the OSD, and edit parameters, all without installing a ground station.</p>
@@ -62,6 +63,7 @@ footer{color:var(--muted);font-size:13px;display:grid;gap:6px}
 <p>If you fly stock ArduPilot multirotors, the upstream project at <a href="https://arduconfigurator.com">https://arduconfigurator.com</a> is the place to start.</p>
 <h2>What is different in Ardutoolbox</h2>
 <p>Ardutoolbox is ArduConfigurator made simpler for everyday pilots. The screens are clearer, with larger type, and work on a phone or tablet as well as a desktop. Advanced tools such as the Wizard and CAN Bus sit in Expert mode so the common jobs come first, and the OSD editor lets you place elements by dragging them. It also adds full support for ArduPlane Stratos: the firmware is detected automatically, its parameters are described, its flight modes (Course Hold, Auto Trim) appear in the mode list, and its extra OSD elements (radar, ADS-B and more) and settings are ready to use.</p>
+<p>Parameters load fast on connect: when the board supports MAVFTP, the whole table is read as one packed file, as Mission Planner does, and the app falls back to the normal message stream otherwise.</p>
 <h2>Preview</h2>
 <p>Screens from a simulated ArduPlane Stratos.</p>
 <p>Before connecting: pick a transport and connect.</p>
