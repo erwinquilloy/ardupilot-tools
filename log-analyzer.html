@@ -1834,6 +1834,19 @@ var APC = (function () {
     if (fs2.length === 1 && !state.logs.length) openFile(fs2[0], 'open'); else fs2.forEach(function (f) { openFile(f, 'add'); });
   });
 
+  /* Ardutoolbox hand-off: its "Review log" button opens this page, waits for 'log-analyzer-ready',
+     then posts the downloaded log. Only Ardutoolbox origins are listened to. */
+  (function () {
+    var allowed = /^https:\/\/([a-z0-9-]+\.)*ardutoolbox\.pages\.dev$|^https:\/\/(www\.)?arduconfigurator\.com$|^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/;
+    window.addEventListener('message', function (e) {
+      var d = e.data;
+      if (!allowed.test(e.origin) || !d || d.type !== 'ardutoolbox-log' || !(d.buffer instanceof ArrayBuffer)) return;
+      var name = typeof d.name === 'string' && d.name ? d.name.replace(/[\\/]/g, '_') : 'ardutoolbox.bin';
+      openFile(new File([d.buffer], name, { type: 'application/octet-stream' }), 'open');
+    });
+    if (window.opener) { try { window.opener.postMessage({ type: 'log-analyzer-ready' }, '*'); } catch (err) { /* opener gone */ } }
+  })();
+
   /* ---------------- canvas plot with drag-zoom and shared cursor ---------------- */
   function Plot(host, spec) {
     this.host = host; this.spec = spec; host.innerHTML = '';
